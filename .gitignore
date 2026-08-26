@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+output/*.html
+output/*.json
+!output/.gitkeep
+.DS_Store
