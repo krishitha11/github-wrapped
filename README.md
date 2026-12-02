@@ -39,6 +39,25 @@ python main.py --username YOUR_USERNAME --year 2026
 
 Then open `output/wrapped.html` in your browser.
 
+## Run as a website
+
+```bash
+pip install -r requirements.txt
+flask --app app run
+```
+
+Open `http://127.0.0.1:5000`, enter a public GitHub username and year, then
+share the generated `/wrapped?username=...&year=...` link.
+
+### Deploy on Render
+
+This repository includes a `render.yaml` Blueprint for a free Render web
+service. In Render, choose **New → Blueprint**, connect this repository, and
+deploy the `github-wrapped` service. Add `GITHUB_TOKEN` as an environment
+secret in the service settings to increase GitHub API rate limits. A token is
+optional for a quick demo, but public traffic can use up GitHub's unauthenticated
+API allowance. Free Render services can spin down after inactivity.
+
 Optional flags:
 
 ```bash

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <title>GitHub Wrapped · Your year in commits</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080b14; --panel:#111725; --line:#252f43; --text:#f4f6ff; --muted:#a0abc2; --pink:#fb6fbd; --blue:#6ac7ff; }
+    * { box-sizing: border-box; }
+    body { min-height:100vh; margin:0; color:var(--text); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(ellipse at 50% -10%,#34214d 0,transparent 48%),radial-gradient(ellipse at 95% 65%,#122c47 0,transparent 34%),var(--bg); display:grid; place-items:center; padding:28px 18px; }
+    main { width:min(100%,650px); }
+    .eyebrow { color:var(--blue); font-size:.76rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:15px 0 12px; font-size:clamp(3rem,10vw,5.8rem); line-height:.94; letter-spacing:-.07em; }
+    h1 span { color:transparent; background:linear-gradient(100deg,var(--blue),#b49aff 48%,var(--pink)); background-clip:text; -webkit-background-clip:text; }
+    .intro { max-width:465px; color:var(--muted); font-size:1.08rem; line-height:1.6; margin:20px 0 32px; }
+    form { padding:24px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(145deg,#151c2beF,#0e1421f5); box-shadow:0 28px 90px #0007; }
+    label { display:block; margin:0 0 8px; font-size:.84rem; font-weight:700; color:#d7def0; }
+    .fields { display:grid; grid-template-columns:1fr 130px; gap:14px; }
+    input { width:100%; border:1px solid #303a50; border-radius:12px; background:#090e19; color:var(--text); padding:14px 15px; font:inherit; outline:none; }
+    input:focus { border-color:var(--blue); box-shadow:0 0 0 3px #6ac7ff24; }
+    button { width:100%; margin-top:18px; border:0; border-radius:12px; padding:15px 20px; color:#090b12; background:linear-gradient(100deg,var(--blue),#bba1ff 55%,var(--pink)); font:inherit; font-weight:850; cursor:pointer; transition:transform .18s,filter .18s; }
+    button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .error { border:1px solid #733c56; border-radius:12px; padding:12px 14px; margin:0 0 18px; color:#ffc3dd; background:#401b2b88; line-height:1.45; }
+    .note { color:#7f8aa3; font-size:.8rem; text-align:center; margin:15px 0 0; }
+    footer { color:#77829a; font-size:.82rem; text-align:center; padding-top:27px; }
+    footer a { color:#a9b8d7; text-decoration:none; }
+    @media(max-width:480px) { form { padding:18px; } .fields { grid-template-columns:1fr 105px; gap:10px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">A year of building things</div>
+    <h1>Your GitHub<br><span>Wrapped.</span></h1>
+    <p class="intro">Your commits, your streaks, your late-night coding era. Enter a GitHub username and pick a year to see the story behind your code.</p>
+    <form action="/wrapped" method="get">
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <div class="fields">
+        <div><label for="username">GitHub username</label><input id="username" name="username" placeholder="octocat" autocomplete="off" required maxlength="39" value="{{ username or '' }}"></div>
+        <div><label for="year">Year</label><input id="year" name="year" type="number" min="2008" max="{{ current_year }}" value="{{ year or current_year }}" required></div>
+      </div>
+      <button type="submit">Make my Wrapped <span aria-hidden="true">↗</span></button>
+      <p class="note">Works with public GitHub activity. Your report gets its own shareable link.</p>
+    </form>
+    <footer>Made for the love of shipping · <a href="https://github.com/krishitha11/github-wrapped">View the project on GitHub</a></footer>
+  </main>
+</body>
+</html>

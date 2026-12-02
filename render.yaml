@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: github-wrapped
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --threads 4 --timeout 120 app:app
+    healthCheckPath: /

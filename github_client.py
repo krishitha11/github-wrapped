@@ -6,9 +6,7 @@ Fetches a user's public repos and commit activity for a given year.
 """
 
 import os
-import time
 import requests
-from datetime import datetime
 from typing import Optional, List, Dict
 
 GITHUB_API = "https://api.github.com"
@@ -20,19 +18,13 @@ class GitHubClient:
         self.session = requests.Session()
         self.session.headers.update({"Accept": "application/vnd.github+json"})
 
-        # A token isn't required for public data, but raises your rate limit
+        # A token isn't required for public data, but raises your API rate limit
         # from 60 requests/hour to 5000 requests/hour. Highly recommended.
         if token:
             self.session.headers.update({"Authorization": f"Bearer {token}"})
 
     def _get(self, url: str, params: Optional[dict] = None):
-        resp = self.session.get(url, params=params)
-        if resp.status_code == 403 and "rate limit" in resp.text.lower():
-            reset = int(resp.headers.get("X-RateLimit-Reset", time.time() + 60))
-            wait = max(reset - time.time(), 1)
-            print(f"Rate limited. Waiting {wait:.0f}s...")
-            time.sleep(wait)
-            return self._get(url, params)
+        resp = self.session.get(url, params=params, timeout=20)
         resp.raise_for_status()
         return resp.json()
 
@@ -82,7 +74,7 @@ class GitHubClient:
 
     def get_year_activity(self, year: int) -> dict:
         """
-        Pull together all repos + commits for the given year.
+        Pull together all repos + commits for a given year.
         Returns a dict: {repo_name: [commit, commit, ...]}
         """
         repos = self.get_repos()
